@@ -1,3 +1,7 @@
+# Chengyu Remote Desktop
+
+澄屿远程桌面 · ChengYuLinux maintains this fork of [KDE krdp](https://github.com/KDE/krdp) from upstream tag `v6.8.3`. See the repository license files and upstream documentation below.
+
 # KRdp
 
 Library and examples for creating an RDP server.

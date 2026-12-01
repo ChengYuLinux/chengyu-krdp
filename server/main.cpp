@@ -11,6 +11,7 @@
 
 #include <KAboutData>
 #include <KCrash>
+#include <KLocalizedString>
 #include <KSharedConfig>
 #include <KSignalHandler>
 
@@ -42,9 +43,10 @@ int main(int argc, char **argv)
 {
     QApplication application{argc, argv};
     application.setApplicationName(u"krdp-server"_s);
-    application.setApplicationDisplayName(u"KRDP Server"_s);
+    KLocalizedString::setApplicationDomain("krdpserver");
+    application.setApplicationDisplayName(i18n("Chengyu Remote Desktop"));
 
-    KAboutData about(u"krdp-server"_s, u"KRDP Server"_s, QStringLiteral(KRdp_VERSION_STRING));
+    KAboutData about(u"krdp-server"_s, i18n("Chengyu Remote Desktop"), QStringLiteral(KRdp_VERSION_STRING));
     about.setDesktopFileName(u"org.kde.krdpserver"_s);
     KAboutData::setApplicationData(about);
 

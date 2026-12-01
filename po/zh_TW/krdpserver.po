@@ -114,3 +114,7 @@ msgstr "遠端螢幕"
 
 #~ msgid "The quality of the video stream"
 #~ msgstr "視訊串流的品質"
+
+#: server/main.cpp
+msgid "Chengyu Remote Desktop"
+msgstr "澄嶼遠端桌面"

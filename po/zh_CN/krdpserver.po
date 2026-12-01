@@ -107,3 +107,7 @@ msgstr "退出"
 #, kde-format
 msgid "Remote Monitor"
 msgstr "远程监视器"
+
+#: server/main.cpp
+msgid "Chengyu Remote Desktop"
+msgstr "澄屿远程桌面"
