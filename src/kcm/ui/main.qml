@@ -10,14 +10,34 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 
-KCM.ScrollViewKCM {
+KCM.AbstractKCM {
     id: root
+
+    readonly property bool glass: typeof chengyuPlasmaTheme !== "undefined" && chengyuPlasmaTheme.endsWith("-glass")
+    property alias view: scroll.view
+    framedView: glass
+
+    KCM.ScrollView {
+        id: scroll
+        anchors.fill: parent
+        framedView: false
+    }
 
     property var settings: kcm.settings()
 
     // Used to avoid showing error when KCM is opened first time
     // and last run ended in an error, to avoid confusing users.
     property bool kcmJustOpened: true
+
+    component DialogTint: Binding {
+        property: "color"
+        when: root.glass && typeof chengyuDialogTint !== "undefined" && target instanceof Kirigami.ShadowedRectangle
+        value: when ? chengyuDialogTint : undefined
+    }
+
+    DialogTint { target: editUserModal.background }
+    DialogTint { target: deleteUserModal.background }
+    DialogTint { target: keychainErrorDialog.background }
 
     EditUserModal {
         id: editUserModal
@@ -202,10 +222,11 @@ KCM.ScrollViewKCM {
         }
     }
 
-    // The form is in the list's own footer, not KCM.ScrollViewKCM's fixed page footer,
+    // The form is in the list's own footer, not the page's fixed footer,
     // so it scrolls with the list instead of overflowing past a short window's height.
     view: UserListView {
         id: userListView
+        clip: true
 
         footerPositioning: ListView.InlineFooter
         footer: Item {
@@ -223,6 +244,13 @@ KCM.ScrollViewKCM {
             width: userListView.width
 
             position: QQC2.ToolBar.Footer
+
+            Binding {
+                target: settingsFooter
+                property: "background"
+                when: root.glass
+                value: null
+            }
 
             contentItem: Kirigami.Form {
                 id: settingsLayout
