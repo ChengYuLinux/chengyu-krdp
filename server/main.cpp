@@ -42,6 +42,9 @@ static std::optional<SessionController::OperationMode> parseOperationMode(QAnySt
 int main(int argc, char **argv)
 {
     QApplication application{argc, argv};
+    if (qEnvironmentVariableIntValue("CHENGYU_SESSION") == 1) {
+        application.setStyle(QStringLiteral("ChengyuSuite"));
+    }
     application.setApplicationName(u"krdp-server"_s);
     KLocalizedString::setApplicationDomain("krdpserver");
     application.setApplicationDisplayName(i18n("Chengyu Remote Desktop"));
